@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mrexp_gz</name>
+  <version>0.1.0</version>
+  <description>
+    Gazebo systems this project owns (docs/PLAN.md §4, §S6).
+
+    EnergyMeter: the simulated electrical draw that §4's calibration fits
+    e_r and p_idle,r against. Gazebo's LinearBatteryPlugin drains at a constant
+    power_load unless another system adds a BatteryPowerLoad, and only Thruster
+    does, so on its own it measures nothing the model did not already assume.
+    See docs/RESULTS.md, "S6: what Gazebo can measure about energy".
+  </description>
+  <maintainer email="ce.cesc01@gmail.com">Carlos Cerqueira</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gz_sim_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

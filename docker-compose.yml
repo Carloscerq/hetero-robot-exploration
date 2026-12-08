@@ -1,0 +1,50 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ROS_DISTRO: jazzy
+        GZ_VERSION: harmonic
+        USER_UID: "1000"
+        USER_GID: "1000"
+        # Host GIDs for /dev/dri access (video:44, render:990 on this machine).
+        # They must match the host's or the render node is unwritable and ogre2
+        # silently falls back to llvmpipe -- check-render exists to catch that.
+        VIDEO_GID: "44"
+        RENDER_GID: "990"
+    image: mrexp:jazzy-vendor
+    container_name: mrexp-ws-dev
+    volumes:
+      - .:/workspace:rw
+      - mrexp-ws-home:/home/ros
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Written by tools/devcontainer-init.sh. /dev/null when no cookie could be
+      # built, which keeps the mount valid and leaves `xhost +local:` as the
+      # fallback path to the X server.
+      - ${MREXP_XAUTH:-/dev/null}:/tmp/.docker.xauth:ro
+
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/.docker.xauth
+      QT_X11_NO_MITSHM: "1"
+      # gz sim's GUI is Qt: without this it tries the Wayland backend, finds no
+      # WAYLAND_DISPLAY in the container, and exits instead of using XWayland.
+      QT_QPA_PLATFORM: xcb
+
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+
+    network_mode: host
+    ipc: host
+
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: bash
+
+volumes:
+  mrexp-ws-home:

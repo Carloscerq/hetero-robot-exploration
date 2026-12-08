@@ -1,0 +1,4 @@
+name: solo_turtlebot
+robots:
+  - id: turtlebot
+    spec: turtlebot

@@ -1,0 +1,40 @@
+name: turtlebot
+platform: turtlebot4
+
+speed: 0.3                 # s_r  [m/s]  Nav2 ceiling
+model_speed: 0.27          # s_r the planner uses
+sensor_range: 8.0          # rho_r [m]
+energy_capacity: 26.0      # E_r  [Wh]
+energy_per_m: 0.002263     # e_r  [Wh/m]
+idle_power: 7.054     # p_idle_r [W]
+reserve_fraction: 0.1      # sigma_r
+energy_calibrated: true   # set by tools/energy-calib.py
+meter:
+  base_power: 6.5
+  efficiency: 0.5
+  rolling_coef: 0.03
+terrain:
+  - flat
+  - narrow                 # CAN fit a 0.6 m doorway (diameter 342 mm)
+
+body:
+  length: 0.342
+  width: 0.342
+  height: 0.192
+  mass: 4.0
+  wheel_radius: 0.036
+  wheel_separation: 0.235
+  drive: differential
+  color: [0.1, 0.1, 0.1, 1.0]
+
+sensor:
+  type: lidar2d            # RPLIDAR A1. No OAK-D camera (§1.3: no cameras).
+  topic: scan
+  vertical_samples: 1
+  horizontal_samples: 360
+  vertical_fov_deg: 0.0
+  rate: 10.0
+  range_min: 0.15
+  range_max: 8.0           # physical reach; rho_r above must fit inside it
+  noise_stddev: 0.01
+  mount_z: 0.20

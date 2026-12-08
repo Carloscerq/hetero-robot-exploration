@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mrexp_sim</name>
+  <version>0.1.0</version>
+  <description>
+    Gazebo Harmonic simulation: worlds GENERATED from configs/worlds -- the same
+    YAML mrexp_core builds its grid from -- carrying the VENDOR Clearpath Husky
+    A200 and TurtleBot 4 descriptions, plus the ros_gz bridges, one Nav2 stack
+    and one slam_toolbox per namespace, the map merge, the ground-truth pose
+    mode and the conformance check that configs/fleet agrees with the vendor
+    sensor declarations.
+  </description>
+  <maintainer email="ce.cesc01@gmail.com">Carlos Cerqueira</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>mrexp_core</exec_depend>
+
+  <!-- The vendor robot stacks. The descriptions, the sensors and the control
+       stacks are theirs; nothing here generates a robot SDF. clearpath_gz's
+       robot_spawn.launch.py is what bringup launches per namespace. -->
+  <exec_depend>clearpath_gz</exec_depend>
+  <exec_depend>clearpath_generator_gz</exec_depend>
+  <exec_depend>clearpath_config</exec_depend>
+  <exec_depend>clearpath_description</exec_depend>
+  <exec_depend>clearpath_sensors_description</exec_depend>
+  <exec_depend>turtlebot4_gz_bringup</exec_depend>
+  <exec_depend>turtlebot4_description</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>pointcloud_to_laserscan</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <!-- The planner commits a route as NavigateThroughPoses. -->
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+
+  <!-- One Nav2 stack and one slam_toolbox per namespace. The nodes are
+       launched individually rather than through nav2_bringup's
+       navigation_launch.py, because with N robots amcl, map_server,
+       collision_monitor and docking_server are each a lifecycle node to manage
+       and a costmap subscription to serve out of a fixed CPU budget. The
+       params are ours, not clearpath_nav2_demos' (those are single-robot),
+       but they are reconciled against them.
+       NOTE: a double hyphen is not legal inside an XML comment, and the one
+       that used to be on this line cost an afternoon. catkin_pkg refuses the
+       whole manifest, colcon then silently demotes the package from
+       ros.ament_python to plain python, no ament index hook is installed, and
+       both `ros2 run mrexp_sim ...` and `ros2 launch mrexp_sim ...` answer
+       "Package not found" while `colcon build` reports success. `colcon list
+       -t` is what says it out loud. -->
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>nav2_controller</exec_depend>
+  <exec_depend>nav2_planner</exec_depend>
+  <exec_depend>nav2_smoother</exec_depend>
+  <exec_depend>nav2_behaviors</exec_depend>
+  <exec_depend>nav2_bt_navigator</exec_depend>
+  <exec_depend>nav2_velocity_smoother</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+  <!-- bringup.launch.py drives slam_toolbox's lifecycle itself; see
+       nav2_params.LIFECYCLE_NODES for why not through the manager. -->
+  <exec_depend>lifecycle_msgs</exec_depend>
+  <exec_depend>nav2_navfn_planner</exec_depend>
+  <exec_depend>nav2_regulated_pure_pursuit_controller</exec_depend>
+  <exec_depend>nav2_rotation_shim_controller</exec_depend>
+  <exec_depend>nav2_costmap_2d</exec_depend>
+  <exec_depend>nav2_rviz_plugins</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

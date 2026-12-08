@@ -1,0 +1,1 @@
+{"turtlebot": {"global_costmap/global_costmap/plugins": ["static_layer", "inflation_layer"]}}

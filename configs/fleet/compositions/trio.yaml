@@ -1,0 +1,11 @@
+# TODO: Validate this is working.
+name: trio
+
+simulated: false
+robots:
+  - id: husky
+    spec: husky
+  - id: turtlebot_a
+    spec: turtlebot
+  - id: turtlebot_b
+    spec: turtlebot

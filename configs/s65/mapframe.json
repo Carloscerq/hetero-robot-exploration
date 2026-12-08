@@ -1,0 +1,2 @@
+{"turtlebot": {"local_costmap/local_costmap/global_frame": "map",
+               "behavior_server/local_frame": "map"}}

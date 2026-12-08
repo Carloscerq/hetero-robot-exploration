@@ -1,0 +1,27 @@
+name: world_a
+description: Two halves joined by a 1.6 m passage; one TurtleBot-only chamber
+  and one Husky-only region.
+size: [20.0, 20.0]
+resolution: 0.1
+wall_thickness: 0.2
+height: 1.0
+
+base: [1.5, 1.5, 0.0]
+spawns:
+  husky: [3.0, 1.5, 0.0]
+  turtlebot: [1.5, 3.0, 1.5708]
+
+walls:
+  - [9.9, 0.2, 10.1, 19.8]      # full north-south divider
+  - [0.2, 12.9, 6.1, 13.1]      # NW chamber, south wall
+  - [5.9, 12.9, 6.1, 19.8]      # NW chamber, east wall
+
+openings:
+  - rect: [9.9, 6.0, 10.1, 7.6]   # 1.6 m main passage: both robots fit
+    tag: flat
+  - rect: [2.0, 12.9, 2.6, 13.1]  # 0.6 m doorway: the Husky is 0.67 m wide
+    tag: narrow
+
+zones:
+  - rect: [10.1, 13.0, 19.8, 13.9]  # rough band spanning the right half
+    tag: rough

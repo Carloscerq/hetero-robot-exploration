@@ -1,0 +1,37 @@
+# One anytime solve.
+#
+# Not served by planner_node, which solves on a worker thread and replans via
+# the /mrexp/replan service (outcomes on /mrexp/plan_stats). Kept for an
+# external solver or a client that wants best-so-far feedback.
+
+# Goal
+SubareaArray subareas          # empty: the server partitions from `grid` itself
+nav_msgs/OccupancyGrid grid    # Grid.to_ros_data(); empty data: server uses its map_source
+uint8[] terrain                # Grid.terrain, row major, parallel to grid.data; empty = all flat
+RobotState[] robots
+geometry_msgs/Pose base_pose
+float64 deadline_s             # Deadline.budget_s
+float64 alpha
+float64 budget_factor          # < 0: keep the budgets implied by the RobotState energies
+int32 seed                     # < 0: nondeterministic
+string solver                  # "": server default. "greedy" | "alns" | "auto"
+RoutePlan[] warm_start         # the plan in force; ALNS warm start
+bool want_route_feedback
+uint32 request_id
+---
+# Result
+RoutePlan[] routes
+int32[] postponed_ids
+PlanStats stats
+bool accepted
+string message
+---
+# Feedback
+float64 elapsed_s
+float64 deadline_s
+int32 iterations
+float64 best_objective
+float64 best_makespan_s
+int32 served
+bool feasible                  # a validate-clean incumbent exists
+RoutePlan[] best_routes        # empty unless want_route_feedback

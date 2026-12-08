@@ -1,0 +1,4 @@
+name: solo_husky
+robots:
+  - id: husky
+    spec: husky

@@ -1,0 +1,41 @@
+name: husky
+platform: clearpath_husky_a200
+
+# what the optimization sees
+speed: 1.0                 # s_r  [m/s]  Nav2 ceiling
+model_speed: 0.6           # s_r the planner uses
+sensor_range: 20.0         # rho_r [m]
+energy_capacity: 480.0     # E_r  [Wh]  (24 V, 20 Ah)
+energy_per_m: 0.061633     # e_r  [Wh/m]v
+idle_power: 68     # p_idle_r [W]
+reserve_fraction: 0.1      # sigma_r as a fraction of E_r
+energy_calibrated: true   # set by tools/energy-calib.py 
+meter:
+  base_power: 60.0
+  efficiency: 0.6
+  rolling_coef: 0.05
+terrain:                   # a_rh capability mask: tags this robot may enter.
+  - flat                   #   NOT 'narrow'- 990x670 mm cannot fit a doorway
+  - rough                  #   CAN cross raised / rough ground
+
+body:
+  length: 0.990
+  width: 0.670
+  height: 0.390
+  mass: 50.0
+  wheel_radius: 0.165
+  wheel_separation: 0.555
+  drive: skid_steer        # modelled as DiffDrive in Gazebo
+  color: [0.75, 0.75, 0.1, 1.0]
+
+sensor:
+  type: lidar3d
+  topic: velodyne
+  vertical_samples: 16
+  horizontal_samples: 900
+  vertical_fov_deg: 30.0
+  rate: 10.0
+  range_min: 0.3
+  range_max: 20.0
+  noise_stddev: 0.015
+  mount_z: 0.45

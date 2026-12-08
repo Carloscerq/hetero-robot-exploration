@@ -1,0 +1,38 @@
+name: world_c
+description: Warehouse aisles with shelf blocks, a TurtleBot-only storeroom and
+  a Husky-only room behind a rough apron.
+size: [20.0, 20.0]
+resolution: 0.1
+wall_thickness: 0.2
+height: 1.0
+
+base: [1.5, 1.5, 0.0]
+spawns:
+  husky: [3.0, 1.2, 0.0]
+  turtlebot: [1.2, 3.0, 1.5708]
+
+walls:
+  # shelf blocks, south bay
+  - [3.0, 3.0, 5.0, 9.0]
+  - [7.0, 3.0, 9.0, 9.0]
+  - [11.0, 3.0, 13.0, 9.0]
+  - [15.0, 3.0, 17.0, 9.0]
+  # shelf blocks, north bay
+  - [3.0, 11.5, 9.0, 13.5]
+  - [12.0, 11.5, 17.0, 13.5]
+  # NE storeroom
+  - [11.9, 14.9, 19.8, 15.1]
+  - [11.9, 14.9, 12.1, 19.8]
+  # NW room
+  - [0.2, 15.9, 6.1, 16.1]
+  - [5.9, 15.9, 6.1, 19.8]
+
+openings:
+  - rect: [11.9, 17.0, 12.1, 17.6]  # storeroom door, 0.6 m: TurtleBot only
+    tag: narrow
+  - rect: [2.0, 15.9, 3.6, 16.1]    # NW room door, 1.6 m
+    tag: flat
+
+zones:
+  - rect: [1.8, 14.7, 3.8, 15.9]    # rough apron: the only approach to that door
+    tag: rough

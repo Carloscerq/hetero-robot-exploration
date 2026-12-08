@@ -1,0 +1,30 @@
+name: world_b
+description: Four quadrants; NE reachable only via a narrow door (TurtleBot) or
+  across a rough band (Husky).
+size: [20.0, 20.0]
+resolution: 0.1
+wall_thickness: 0.2
+height: 1.0
+
+base: [2.0, 2.0, 0.0]
+spawns:
+  husky: [3.5, 2.0, 0.0]
+  turtlebot: [2.0, 3.5, 1.5708]
+
+walls:
+  - [9.9, 0.2, 10.1, 19.8]      # north-south divider
+  - [0.2, 9.9, 19.8, 10.1]      # east-west divider
+
+openings:
+  - rect: [9.9, 3.0, 10.1, 4.6]   # SW <-> SE, 1.6 m
+    tag: flat
+  - rect: [3.0, 9.9, 4.6, 10.1]   # SW <-> NW, 1.6 m
+    tag: flat
+  - rect: [9.9, 15.0, 10.1, 15.6] # NW <-> NE, 0.6 m: TurtleBot only
+    tag: narrow
+  - rect: [15.0, 9.9, 16.6, 10.1] # SE <-> NE, 1.6 m
+    tag: flat
+
+zones:
+  - rect: [10.1, 7.9, 19.8, 9.9]  # rough apron in front of the SE->NE opening
+    tag: rough

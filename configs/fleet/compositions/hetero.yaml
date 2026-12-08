@@ -1,0 +1,6 @@
+name: hetero
+robots:
+  - id: husky
+    spec: husky
+  - id: turtlebot
+    spec: turtlebot

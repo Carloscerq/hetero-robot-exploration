@@ -1,0 +1,18 @@
+# Set a robot's remaining energy, or start the charge ramp.
+#
+# Only changes remaining_wh; the executor's reserve rule reacts as usual.
+#
+# Exactly one of remaining_wh / fraction must be given; a negative value means
+# "ignore this field". `recharge` is what the executor calls on entering
+# CHARGING, and ramps at charge_rate_wh_s rather than jumping to full.
+
+float64 remaining_wh           # absolute target, Wh; < 0 to ignore
+float64 fraction               # target as a fraction of capacity, 0..1; < 0 to ignore
+bool recharge                  # true: begin the charge ramp toward full
+# The robot sits on its charger (1) or has left it (2); 0 = unchanged.
+# Docked = no idle drain, topped up, not a counted recharge trip.
+int8 dock
+---
+bool ok
+float64 remaining_wh
+string message

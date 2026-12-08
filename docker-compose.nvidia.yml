@@ -1,0 +1,16 @@
+services:
+  dev:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      # "graphics" is the capability that injects the EGL/GLX libraries;
+      # the default (compute,utility) gives nvidia-smi and CUDA but no rendering.
+      NVIDIA_DRIVER_CAPABILITIES: all
+      # Make glvnd prefer NVIDIA over Mesa for GLX (EGL picks via its ICD JSON).
+      __GLX_VENDOR_LIBRARY_NAME: nvidia

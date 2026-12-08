@@ -1,0 +1,26 @@
+{
+  "name": "mrexp-ws (ROS 2 Jazzy + Gazebo Harmonic, vendor robots)",
+
+  // Reuse the repo's compose files instead of duplicating build/mount/device
+  // settings. Paths are relative to this file. The NVIDIA override is required
+  // on this machine (RTX 4060): without it the container has no GPU driver,
+  // rendering falls back to llvmpipe and gz sim's sensors crawl.
+  "dockerComposeFile": ["../docker-compose.yml", "../docker-compose.nvidia.yml"],
+  "service": "dev",
+  "runServices": ["dev"],
+  "workspaceFolder": "/workspace",
+
+  // compose already sets `command: bash` with tty/stdin, so let it keep the
+  // container alive rather than having the editor override the command.
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+
+  "remoteUser": "ros",
+  "updateRemoteUserUID": false,
+
+  // Writes ./.env (DISPLAY / MREXP_XAUTH, read by compose) and authorizes the
+  // local user on the host X server, so the Gazebo GUI and RViz windows work.
+  "initializeCommand": "bash tools/devcontainer-init.sh",
+
+  "postCreateCommand": "bash -lc 'rosdep update --rosdistro $ROS_DISTRO || true'"
+}

@@ -1,0 +1,52 @@
+# Frames prefixed with 'husky/' by bringup.launch.py; see
+# _prefix_clearpath_setup for why, and docs/PLAN.md §S1.
+husky:
+  ekf_node:
+    ros__parameters:
+      odom_frame: husky/odom
+      base_link_frame: husky/base_link
+      world_frame: husky/odom
+      publish_tf: true
+      two_d_mode: true
+      use_sim_time: true
+      print_diagnostics: true
+      frequency: 50.0
+      odom0: platform/odom
+      odom0_config:
+      - true
+      - true
+      - false
+      - false
+      - false
+      - true
+      - true
+      - true
+      - false
+      - false
+      - false
+      - true
+      - false
+      - false
+      - false
+      odom0_differential: false
+      odom0_queue_size: 10
+      imu0: sensors/imu_0/data
+      imu0_config:
+      - false
+      - false
+      - false
+      - false
+      - false
+      - false
+      - false
+      - false
+      - false
+      - false
+      - false
+      - true
+      - true
+      - false
+      - false
+      imu0_differential: false
+      imu0_queue_size: 10
+      imu0_remove_gravitational_acceleration: true

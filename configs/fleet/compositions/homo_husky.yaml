@@ -1,0 +1,8 @@
+name: homo_husky
+
+simulated: false
+robots:
+  - id: husky0
+    spec: husky
+  - id: husky1
+    spec: husky

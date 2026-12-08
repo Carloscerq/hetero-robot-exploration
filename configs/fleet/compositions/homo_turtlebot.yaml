@@ -1,0 +1,8 @@
+name: homo_turtlebot
+
+simulated: false
+robots:
+  - id: turtlebot0
+    spec: turtlebot
+  - id: turtlebot1
+    spec: turtlebot
